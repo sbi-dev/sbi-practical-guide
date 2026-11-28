@@ -59,9 +59,34 @@ uv sync
 If you prefer a different environment manager, you can use `pyproject.toml` as a
 reference for the required dependencies, but we only test with `uv`.
 
-Note that for the `gw` and `pyloric` examples, additional installatations are required.
-The installation instructions are found under `examples/4_1_grav_waves` and 
-`examples/4_3_pyloric` folders respectively.
+Note that for the `gw` and `pyloric` examples, additional installations are required.
+The installation instructions are found under [`examples/4_1_grav_waves`](./examples/4_1_grav_waves/README.md) and
+[`examples/4_3_pyloric`](./examples/4_3_pyloric/README.md) folders respectively.
+
+---
+
+## Running the examples
+
+To install the optional dependencies for the example notebooks (including `ball-throw`, `ddm`, `pyloric`, or all `examples`), run:
+
+```bash
+uv sync --extra examples
+```
+
+Or with `pip` in an activated environment:
+
+```bash
+pip install -e ".[examples]"
+```
+
+You can also install a single example extra (for example `--extra ddm` or `--extra ball-throw`). Installing the repository package (via `uv sync` or `pip install -e .`) makes `paper` importable across notebooks.
+
+Run each notebook from its directory so relative paths to `.matplotlibrc`, helper modules, and pre-simulated data resolve:
+
+- **Ball throw** (`examples/ball_throw.ipynb`): uses `--extra ball-throw` (or `--extra examples`).
+- **Drift-diffusion model** (`examples/ddm/4_2_ddm.ipynb`): uses `--extra ddm` (or `--extra examples`) and loads pre-simulated data from `paper/fig9_drift_diffusion/data/` via Git LFS.
+- **Gravitational waves** (`examples/4_1_grav_waves/4_1_grav_waves.ipynb`): requires a separate Python 3.11 environment and `examples/4_1_grav_waves/requirements.txt` because `pycbc` and `lalsuite` constrain `numpy<2`, `scipy<1.13`, and `sbi==0.23.3`; see [examples/4_1_grav_waves/README.md](./examples/4_1_grav_waves/README.md).
+- **Pyloric network** (`examples/4_3_pyloric/4_3_pyloric.ipynb`): uses `--extra pyloric` (or `--extra examples`) plus the external `pyloric` package installed from GitHub; see [examples/4_3_pyloric/README.md](./examples/4_3_pyloric/README.md).
 
 ---
 
