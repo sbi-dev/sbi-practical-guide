@@ -1926,15 +1926,86 @@ dependencies = [
     { name = "svgutils" },
 ]
 
+[package.optional-dependencies]
+ball-throw = [
+    { name = "ipykernel" },
+    { name = "matplotlib" },
+    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "scipy", version = "1.16.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "torch" },
+]
+ddm = [
+    { name = "ipykernel" },
+    { name = "joblib" },
+    { name = "matplotlib" },
+    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "scipy", version = "1.16.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "sdeint" },
+    { name = "torch" },
+    { name = "tqdm" },
+]
+examples = [
+    { name = "ipykernel" },
+    { name = "joblib" },
+    { name = "matplotlib" },
+    { name = "notebook" },
+    { name = "pandas" },
+    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "scipy", version = "1.16.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "sdeint" },
+    { name = "seaborn" },
+    { name = "torch" },
+    { name = "tqdm" },
+]
+pyloric = [
+    { name = "ipykernel" },
+    { name = "matplotlib" },
+    { name = "pandas" },
+    { name = "seaborn" },
+    { name = "torch" },
+]
+
 [package.metadata]
 requires-dist = [
+    { name = "ipykernel", marker = "extra == 'ball-throw'", specifier = ">=6.29.0" },
+    { name = "ipykernel", marker = "extra == 'ddm'", specifier = ">=6.29.0" },
+    { name = "ipykernel", marker = "extra == 'examples'", specifier = ">=6.29.0" },
+    { name = "ipykernel", marker = "extra == 'pyloric'", specifier = ">=6.29.0" },
     { name = "ipywidgets", specifier = ">=8.1.7" },
+    { name = "joblib", marker = "extra == 'ddm'", specifier = ">=1.3.0" },
+    { name = "joblib", marker = "extra == 'examples'", specifier = ">=1.3.0" },
+    { name = "matplotlib", marker = "extra == 'ball-throw'", specifier = ">=3.5.0" },
+    { name = "matplotlib", marker = "extra == 'ddm'", specifier = ">=3.5.0" },
+    { name = "matplotlib", marker = "extra == 'examples'", specifier = ">=3.5.0" },
+    { name = "matplotlib", marker = "extra == 'pyloric'", specifier = ">=3.5.0" },
+    { name = "notebook", marker = "extra == 'examples'", specifier = ">=6.4.12" },
     { name = "numpy", specifier = ">=1.21.0" },
+    { name = "pandas", marker = "extra == 'examples'", specifier = ">=2.0.0" },
+    { name = "pandas", marker = "extra == 'pyloric'", specifier = ">=2.0.0" },
     { name = "requests", specifier = ">=2.32.5" },
     { name = "sbi", specifier = ">=0.25.0" },
+    { name = "scipy", marker = "extra == 'ball-throw'", specifier = ">=1.8.0" },
+    { name = "scipy", marker = "extra == 'ddm'", specifier = ">=1.8.0" },
+    { name = "scipy", marker = "extra == 'examples'", specifier = ">=1.8.0" },
     { name = "sdeint", specifier = ">=0.3.0" },
+    { name = "sdeint", marker = "extra == 'ddm'", specifier = ">=0.3.0" },
+    { name = "sdeint", marker = "extra == 'examples'", specifier = ">=0.3.0" },
     { name = "seaborn", specifier = ">=0.13.2" },
+    { name = "seaborn", marker = "extra == 'examples'", specifier = ">=0.13.2" },
+    { name = "seaborn", marker = "extra == 'pyloric'", specifier = ">=0.13.2" },
     { name = "svgutils", specifier = "==0.3.1" },
+    { name = "torch", marker = "extra == 'ball-throw'", specifier = ">=2.0.0" },
+    { name = "torch", marker = "extra == 'ddm'", specifier = ">=2.0.0" },
+    { name = "torch", marker = "extra == 'examples'", specifier = ">=2.0.0" },
+    { name = "torch", marker = "extra == 'pyloric'", specifier = ">=2.0.0" },
+    { name = "tqdm", marker = "extra == 'ddm'", specifier = ">=4.66.0" },
+    { name = "tqdm", marker = "extra == 'examples'", specifier = ">=4.66.0" },
+]
+provides-extras = [
+    "ball-throw",
+    "ddm",
+    "examples",
+    "pyloric",
 ]
 
 [[package]]
